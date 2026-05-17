@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Wellixen MVP - 3분 웰니스 체크인과 개인 맞춤 실천 플랜" />
+    <title>Wellixen MVP</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Wellixen home">
+        <span class="brand-mark">W</span>
+        <span>Wellixen</span>
+      </a>
+      <nav aria-label="주요 메뉴">
+        <a href="#checkin">체크인</a>
+        <a href="#plan">플랜</a>
+        <a href="#tracker">트래커</a>
+      </nav>
+    </header>
+
+    <main id="home">
+      <section class="hero section-shell">
+        <div class="hero-copy">
+          <p class="eyebrow">MVP · Personalized Wellness Concierge</p>
+          <h1>3분 체크인으로 오늘 필요한 회복 루틴을 제안합니다.</h1>
+          <p class="hero-description">
+            Wellixen은 컨디션, 수면, 스트레스, 움직임 데이터를 가볍게 입력하면 바로 실행 가능한
+            데일리 웰니스 플랜과 주간 습관 트래커를 제공하는 MVP입니다.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#checkin">무료 체크인 시작</a>
+            <a class="button secondary" href="#plan">샘플 플랜 보기</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="서비스 핵심 지표">
+          <span class="status-pill">Live Preview</span>
+          <strong id="hero-score">82</strong>
+          <p>오늘의 밸런스 점수</p>
+          <div class="mini-bars" aria-hidden="true">
+            <span style="height: 72%"></span>
+            <span style="height: 46%"></span>
+            <span style="height: 88%"></span>
+            <span style="height: 60%"></span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section-shell trust-grid" aria-label="MVP 핵심 기능">
+        <article>
+          <span>01</span>
+          <h2>초간단 체크인</h2>
+          <p>5개 문항으로 현재 컨디션과 리스크를 빠르게 파악합니다.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h2>개인 맞춤 플랜</h2>
+          <p>수면·스트레스·활동성 중 우선순위를 계산해 실천 루틴을 제안합니다.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h2>습관 지속</h2>
+          <p>로컬 저장 기반 트래커로 완료한 루틴과 상담 요청을 기록합니다.</p>
+        </article>
+      </section>
+
+      <section id="checkin" class="section-shell app-grid">
+        <div class="panel intake-panel">
+          <p class="eyebrow">Step 1 · Check-in</p>
+          <h2>오늘의 상태를 알려주세요</h2>
+          <form id="intake-form" class="intake-form">
+            <label>
+              이름 또는 닉네임
+              <input id="name" name="name" type="text" placeholder="예: 민지" maxlength="24" />
+            </label>
+            <label>
+              오늘 에너지
+              <input name="energy" type="range" min="1" max="5" value="3" />
+              <span class="range-caption">1 낮음 · 5 매우 좋음</span>
+            </label>
+            <label>
+              수면 시간
+              <select name="sleep">
+                <option value="low">5시간 이하</option>
+                <option value="medium" selected>6-7시간</option>
+                <option value="high">8시간 이상</option>
+              </select>
+            </label>
+            <label>
+              스트레스 수준
+              <select name="stress">
+                <option value="high">높음</option>
+                <option value="medium" selected>보통</option>
+                <option value="low">낮음</option>
+              </select>
+            </label>
+            <fieldset>
+              <legend>가장 개선하고 싶은 영역</legend>
+              <label><input type="radio" name="goal" value="sleep" checked /> 수면 회복</label>
+              <label><input type="radio" name="goal" value="stress" /> 스트레스 완화</label>
+              <label><input type="radio" name="goal" value="movement" /> 활동량 증가</label>
+            </fieldset>
+            <button class="button primary" type="submit">맞춤 플랜 생성</button>
+          </form>
+        </div>
+
+        <div id="plan" class="panel result-panel" aria-live="polite">
+          <p class="eyebrow">Step 2 · Personal Plan</p>
+          <div id="result-view"></div>
+        </div>
+      </section>
+
+      <section id="tracker" class="section-shell tracker-section">
+        <div>
+          <p class="eyebrow">Step 3 · Habit Tracker</p>
+          <h2>이번 주 루틴 진행률</h2>
+          <p>완료한 루틴을 체크하면 브라우저에 자동 저장됩니다.</p>
+        </div>
+        <div id="habit-list" class="habit-list"></div>
+      </section>
+
+      <section class="section-shell cta-panel">
+        <div>
+          <p class="eyebrow">MVP Validation</p>
+          <h2>1:1 코칭 대기자 명단에 등록하세요</h2>
+          <p>초기 사용자 피드백을 수집하기 위한 가벼운 리드 캡처 플로우입니다.</p>
+        </div>
+        <form id="lead-form" class="lead-form">
+          <input name="email" type="email" placeholder="email@example.com" aria-label="이메일" required />
+          <button class="button secondary" type="submit">등록</button>
+        </form>
+        <p id="lead-message" class="lead-message" role="status"></p>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Wellixen MVP. Medical advice가 아닌 웰니스 가이드입니다.</p>
+    </footer>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
