@@ -1,0 +1,1 @@
+"""Malrocut backend application package."""
